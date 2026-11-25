@@ -7,13 +7,16 @@ public class AtlasNodeBehaviour : MonoBehaviour
     public const float DOUBLE_CLICK_TIME = 0.3f;
     public static Color ACTIVE_COLOR = new Color(1, 0.988f, 0.694f, 1);
     public static Color INACTIVE_COLOR = new Color(0.792f, 0.792f, 0.792f, 1);
+    public const float SMALL_EFFECT_MULTIPLIER = 0.25f;
 
     #region Variables
     public EventHandler OnActivation;
     [SerializeField] protected AscensionAtlasBehaviour _atlas;
-    [SerializeField] protected SpriteRenderer _displayIcon, _activeBorderIcon;
+    [SerializeField] protected Transform _smallIconsContainer, _bigIconsContainer;
+    [SerializeField] protected SpriteRenderer _displayIcon, _activeBorderIcon, _displayIconSmall, _borderIconSmall;
+    [SerializeField] protected Collider _bigCollider, _smallCollider;
     [SerializeField] protected Transform _activeBorderMesh;
-    [SerializeField] protected AtlasNodeUnlockVisualEffect _unlockEffectBase;
+    [SerializeField] protected AtlasNodeUnlockVisualEffect _unlockEffectBase, _unlockEffectSmallBase;
     [SerializeField] protected SoundEffectSO _unlockSound, _lockedClickSound;
     private Sprite _regularSprite, _activatedSprite;
     public PerkSO PerkSO;
@@ -21,6 +24,9 @@ public class AtlasNodeBehaviour : MonoBehaviour
     public bool IsActive { get; protected set; }
     private float _doubleClickTimer;
     public AtlasNodeBehaviour[] ChildNodes;
+    protected bool _bigNodeDisplaying = false;
+    public bool IsInRunicPattern { get; set; } = false;
+    public bool IsRunicPatternCenter { get; set; } = false;
     #endregion
 
     #region Mono
@@ -55,8 +61,37 @@ public class AtlasNodeBehaviour : MonoBehaviour
         }
         SetToActive(false);
         SetDisplayIconSprite();
+        SetDisplayIconSpriteSmall();
         _isMouseHovered = false;
         _doubleClickTimer = 0;
+
+        _bigIconsContainer.gameObject.SetActive(false);
+        _smallIconsContainer.gameObject.SetActive(true);
+        _bigCollider.enabled = false;
+        _smallCollider.enabled = true;
+        _bigNodeDisplaying = false;
+    }
+    protected virtual void Update()
+    {
+        if(_atlas.NodesBig && _bigNodeDisplaying==false)
+        {
+            _smallIconsContainer.gameObject.SetActive(false);
+            _smallCollider.enabled = false;
+            if (!IsInRunicPattern || (IsInRunicPattern && IsRunicPatternCenter))
+            {
+                _bigIconsContainer.gameObject.SetActive(true);
+                _bigCollider.enabled = true;
+            }
+            _bigNodeDisplaying = true;
+        }
+        else if(!_atlas.NodesBig && _bigNodeDisplaying == true)
+        {
+            _bigIconsContainer.gameObject.SetActive(false);
+            _smallIconsContainer.gameObject.SetActive(true);
+            _bigCollider.enabled = false;
+            _smallCollider.enabled = true;
+            _bigNodeDisplaying = false;
+        }
     }
     private void FixedUpdate()
     {
@@ -70,6 +105,19 @@ public class AtlasNodeBehaviour : MonoBehaviour
     #endregion
 
     #region Methods
+    private void SetDisplayIconSpriteSmall()
+    {
+        //Sprite Renderers have different sizes based on the image resolution. It needs to be rescaled to stay in bounds of the node
+        Quaternion oldRotation = _displayIconSmall.transform.rotation;
+        _displayIconSmall.transform.rotation = Quaternion.Euler(0, 0, 0);
+        Vector3 oldSize = _displayIconSmall.bounds.size;
+        _displayIconSmall.sprite = _regularSprite;
+        var newSprite = _displayIconSmall.sprite;
+        Vector3 newSize = _displayIconSmall.bounds.size;
+        _displayIconSmall.transform.localScale = new Vector3(_displayIconSmall.transform.localScale.x * oldSize.x / newSize.x, _displayIconSmall.transform.localScale.y * oldSize.y / newSize.y,
+            _displayIconSmall.transform.localScale.z * oldSize.z / newSize.z);
+        _displayIconSmall.transform.rotation = oldRotation;
+    }
     private void SetDisplayIconSprite()
     {
         //Sprite Renderers have different sizes based on the image resolution. It needs to be rescaled to stay in bounds of the node
@@ -96,6 +144,10 @@ public class AtlasNodeBehaviour : MonoBehaviour
                 _activeBorderIcon.gameObject.SetActive(true);
             if (_activeBorderMesh != null)
                 _activeBorderMesh.gameObject.SetActive(true);
+            if (_displayIconSmall != null)
+                _displayIconSmall.color = ACTIVE_COLOR;
+            if (_borderIconSmall != null)
+                _borderIconSmall.color = ACTIVE_COLOR;
         }
         else
         {
@@ -108,6 +160,10 @@ public class AtlasNodeBehaviour : MonoBehaviour
                 _activeBorderIcon.gameObject.SetActive(false);
             if (_activeBorderMesh != null)
                 _activeBorderMesh.gameObject.SetActive(false);
+            if(_displayIconSmall!= null)
+                _displayIconSmall.color = INACTIVE_COLOR;
+            if (_borderIconSmall != null)
+                _borderIconSmall.color = INACTIVE_COLOR;
         }
         OnActivation?.Invoke(this, EventArgs.Empty);
     }
@@ -118,9 +174,14 @@ public class AtlasNodeBehaviour : MonoBehaviour
     {
         _isMouseHovered = true;
         _atlas.NodeSelectionSprite.transform.position = this.transform.position;
-        _atlas.NodeSelectionSprite.transform.localScale = new Vector3(1,1,1);
+        if (_bigNodeDisplaying)
+            _atlas.NodeSelectionSprite.transform.localScale = new Vector3(1,1,1);
+        else
+            _atlas.NodeSelectionSprite.transform.localScale = new Vector3(1, 1, 1) * SMALL_EFFECT_MULTIPLIER;
         _atlas.NodeSelectionSprite.SettActivated(IsActive);
         _atlas.NodeSelectionSprite.gameObject.SetActive(true);
+
+
     }
     public void OnPointerExit()
     {
@@ -149,8 +210,16 @@ public class AtlasNodeBehaviour : MonoBehaviour
             if (SkyforgeLoader.CurrentProfile.GameplayResources.AelionEidoses >= PerkSO.EidosCost && !SkyforgeLoader.CurrentProfile.AcquiredPerks.Any(p => p.PerkID == PerkSO.ID)
                 && _atlas.CheckChainUnlockCondition(this))
             {
-                var effect = Instantiate(_unlockEffectBase, _atlas.transform);
-                effect.transform.position = this.transform.position;
+                if(_bigNodeDisplaying==false)
+                {
+                    var effect = Instantiate(_unlockEffectSmallBase, _atlas.transform);
+                    effect.transform.position = this.transform.position;
+                }
+                else
+                {
+                    var effect = Instantiate(_unlockEffectBase, _atlas.transform);
+                    effect.transform.position = this.transform.position;
+                }
                 var perkState = new UserProfile.PerkState() { PerkID = PerkSO.ID, Enabled = true };
                 SoundManager.UIInstance.PlayGlobalSFX(_unlockSound);
                 SkyforgeLoader.CurrentProfile.AcquiredPerks.Add(perkState);

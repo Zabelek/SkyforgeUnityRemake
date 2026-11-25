@@ -8,8 +8,9 @@ public class AtlasBigNodeBehaviour : AtlasNodeBehaviour
     #endregion
 
     #region Mono
-    private void Update()
+    protected override void Update()
     {
+        base.Update();
         if (_circle1 != null)
             _circle1.transform.rotation = Quaternion.Euler(_circle1.transform.rotation.eulerAngles.x,
                 _circle1.transform.rotation.eulerAngles.y, _circle1.transform.rotation.eulerAngles.z -Time.deltaTime * 4);
@@ -22,7 +23,7 @@ public class AtlasBigNodeBehaviour : AtlasNodeBehaviour
     }
     #endregion
 
-    #region Variables
+    #region Methods
     public override void SetToActive(bool active)
     {
         base.SetToActive(active);
@@ -34,7 +35,10 @@ public class AtlasBigNodeBehaviour : AtlasNodeBehaviour
     public override void OnPointerEnter()
     {
         base.OnPointerEnter();
-        _atlas.NodeSelectionSprite.transform.localScale = new Vector3(2, 2, 2);
+        if (_bigNodeDisplaying)
+            _atlas.NodeSelectionSprite.transform.localScale = new Vector3(2, 2, 2);
+        else
+            _atlas.NodeSelectionSprite.transform.localScale = new Vector3(1, 1, 1) * SMALL_EFFECT_MULTIPLIER;
     }
     #endregion
 }

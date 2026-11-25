@@ -4,48 +4,102 @@ using UnityEngine;
 public class CinemachineCustomZoom : MonoBehaviour
 {
     #region Variables
-    private CinemachineOrbitalFollow _camera;
+    private CinemachineOrbitalFollow _cameraOrbital;
+    private CinemachineFollow _cameraNormal;
+    [Tooltip("Zoom smoothing animation speed")]
+    [SerializeField] private int _easeSpeed = 1;
+    [SerializeField] private float _stopEaseTreshold = 0.0001f;
+    [Header("Orbital Follow Variables")]
     [Tooltip("minimal distance the camera allows")]
     [SerializeField] private float _minDistance = 1;
     [Tooltip("Maximal distance the camera allows (when offset is applied, the distance from camera might actually be higher)")]
     [SerializeField] private float _maxDistance = 15;
-    [Tooltip("Zoom smoothing animation speed")]
-    [SerializeField] private int _easeSpeed = 1;
     private float _destinationDistance = 0;
     public float DistanceOffset = 0;
+    [Header("Normal Follow Variables")]
+    public float _maxDistanceY = 1;
+    public float _maxDistanceZ = 1;
+    public float _minDistanceY = 1;
+    public float _minDistanceZ = 1;
+    public float _scrollSpeed = 1;
+    public float _destinationY = 0;
+    public float _destinationZ = 0;
     #endregion
 
     #region Mono
     private void Start()
     {
-        _camera = GetComponent<CinemachineOrbitalFollow>();
-        _destinationDistance = _camera.Radius;
+        _cameraOrbital = GetComponent<CinemachineOrbitalFollow>();
+        if (_cameraOrbital == null)
+        {
+            _cameraNormal = GetComponent<CinemachineFollow>();
+            _destinationY = _cameraNormal.FollowOffset.y;
+            _destinationZ = _cameraNormal.FollowOffset.z;
+}
+        else
+        {
+            _destinationDistance = _cameraOrbital.Radius;
+        }
     }
     private void LateUpdate()
     {
-        if(Input.mouseScrollDelta.y!= 0)
+        //For Orbital
+        if (_cameraOrbital != null)
         {
-            //_camera.Lens.FieldOfView = _camera.Lens.FieldOfView + Input.mouseScrollDelta.y;
-            _destinationDistance -= Input.mouseScrollDelta.y;
-            if(_destinationDistance < _minDistance + DistanceOffset)
+            if (Input.mouseScrollDelta.y != 0)
             {
-                _destinationDistance = _minDistance + DistanceOffset;
+                _destinationDistance -= Input.mouseScrollDelta.y;
+                if (_destinationDistance < _minDistance + DistanceOffset)
+                {
+                    _destinationDistance = _minDistance + DistanceOffset;
+                }
+                else if (_destinationDistance > _maxDistance + DistanceOffset)
+                {
+                    _destinationDistance = _maxDistance + DistanceOffset;
+                }
             }
-            else if (_destinationDistance > _maxDistance + DistanceOffset)
+            if (_destinationDistance - DistanceOffset != _cameraOrbital.Radius)
             {
-                _destinationDistance = _maxDistance + DistanceOffset;
+                for (int i = 0; i < _easeSpeed; i++)
+                {
+                    var currentAmount = (((_destinationDistance + DistanceOffset) - _cameraOrbital.Radius) * Time.deltaTime);
+                    _cameraOrbital.Radius += currentAmount;
+                    if (Mathf.Abs(currentAmount) < _stopEaseTreshold)
+                    {
+                        _cameraOrbital.Radius = _destinationDistance + DistanceOffset;
+                        break;
+                    }
+                }
             }
         }
-        if(_destinationDistance - DistanceOffset != _camera.Radius)
+        //for normal
+        else if (_cameraNormal != null)
         {
-            //_camera.Lens.FieldOfView = _camera.Lens.FieldOfView + Input.mouseScrollDelta.y;
-            for(int i=0; i < _easeSpeed; i++)
+            if (Input.mouseScrollDelta.y != 0)
             {
-                var currentAmount = (((_destinationDistance + DistanceOffset) - _camera.Radius) * Time.deltaTime);
-                _camera.Radius += currentAmount;
-                if (Mathf.Abs(currentAmount) < 0.0001f)
+                _destinationY -= Input.mouseScrollDelta.y * _scrollSpeed;
+                _destinationZ += Input.mouseScrollDelta.y * _scrollSpeed;
+            }
+            if (_destinationY < _minDistanceY)
+                _destinationY = _minDistanceY;
+            else if (_destinationY > _maxDistanceY)
+                _destinationY = _maxDistanceY;
+            if (_destinationZ < _minDistanceZ)
+                _destinationZ = _minDistanceZ;
+            else if (_destinationZ > _maxDistanceZ)
+                _destinationZ = _maxDistanceZ;
+        }
+        if (_destinationY != _cameraNormal.FollowOffset.y || _destinationZ != _cameraNormal.FollowOffset.z )
+        {
+            for (int i = 0; i < _easeSpeed; i++)
+            {
+                var currentAmountZ = (((_destinationZ) - _cameraNormal.FollowOffset.z) * Time.deltaTime);
+                var currentAmountY = (((_destinationY) - _cameraNormal.FollowOffset.y) * Time.deltaTime);
+                _cameraNormal.FollowOffset = new Vector3(_cameraNormal.FollowOffset.x, _cameraNormal.FollowOffset.y + currentAmountY,
+                    _cameraNormal.FollowOffset.z + currentAmountZ);
+                if (Mathf.Abs(currentAmountZ) + Mathf.Abs(currentAmountY) < _stopEaseTreshold)
                 {
-                    _camera.Radius = _destinationDistance + DistanceOffset;
+                    _cameraNormal.FollowOffset = new Vector3(_cameraNormal.FollowOffset.x, _destinationY, _destinationZ);
                     break;
                 }
             }

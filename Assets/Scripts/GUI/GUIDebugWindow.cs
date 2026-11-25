@@ -29,24 +29,7 @@ public class GUIDebugWindow : MonoBehaviour
     }
     private void DebugStuff_Clicked(object sender, EventArgs e)
     {
-        for (int i = 0; i < 20; i++)
-        {
-            SkyforgeLoader.CurrentProfile.Equipment.WeaponSlot.Item.ItemUpgradeState.EtherFibers[i] = 0;
-        }
-        if (SkyforgeLoader.CurrentProfile.Equipment.ArmorSlot.Item != null)
-        {
-            for (int i = 0; i < 20; i++)
-            {
-                SkyforgeLoader.CurrentProfile.Equipment.ArmorSlot.Item.ItemUpgradeState.EtherFibers[i] = 0;
-            }
-        }
-        if (SkyforgeLoader.CurrentProfile.Equipment.ArtifactSlot.Item != null)
-        {
-            for (int i = 0; i < 20; i++)
-            {
-                SkyforgeLoader.CurrentProfile.Equipment.ArtifactSlot.Item.ItemUpgradeState.EtherFibers[i] = 0;
-            }
-        }
+        SkyforgeLoader.CurrentProfile.GameplayResources.AelionEidoses += 5;
     }
     private void DebugStuff2_Clicked(object sender, EventArgs e)
     {

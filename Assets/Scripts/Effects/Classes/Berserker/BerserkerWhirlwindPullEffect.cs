@@ -9,6 +9,7 @@ public class BerserkerWhirlwindPullEffect : GameplayEffectBehaviour
     private float _duration;
     public float ArcHeight = 1f;
     public float MinDistance = 3f;
+    public float HoldKinematicTime;
     //if the character is too close to the berserker, this variable will be set to zero which means it'll just be immobilized for a short time.
     private bool _active;
     private Rigidbody _rigidbody;
@@ -19,7 +20,7 @@ public class BerserkerWhirlwindPullEffect : GameplayEffectBehaviour
     public override void OnApply(CharacterBehaviour character)
     {
         character.SetCanMove(false);
-        _duration = TimeLeft;
+        _duration = TimeLeft - HoldKinematicTime;
         float dist = Vector3.Distance(BerserkerPosition, character.transform.position);
         if (dist <= MinDistance)
             return;
@@ -44,9 +45,13 @@ public class BerserkerWhirlwindPullEffect : GameplayEffectBehaviour
             return;
         if (TimeLeft < 0)
             TimeLeft = 0;
-        Vector3 pos = Vector3.Lerp(_targetPos, _startPos, TimeLeft / _duration);
-        pos.y += Mathf.Sin((TimeLeft / _duration) * Mathf.PI) * ArcHeight;
-        character.transform.position = pos;
+        if(TimeLeft - HoldKinematicTime > 0)
+        {
+            Vector3 pos = Vector3.Lerp(_targetPos, _startPos, (TimeLeft - HoldKinematicTime) / _duration);
+            pos.y += Mathf.Sin(((TimeLeft - HoldKinematicTime) / _duration) * Mathf.PI) * ArcHeight;
+            character.transform.position = pos;
+        }
+
     }
     public override void OnRemove(CharacterBehaviour character)
     {

@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class AscensionAtlasBehaviour : TooltipDisplayerBehaviour
 {
+    public const float BIG_NODES_TRESHOLD = 1.4f;
     #region Variables
     [Header("Class")]
     public HeroClassSO HeroClassSO;
@@ -24,10 +26,13 @@ public class AscensionAtlasBehaviour : TooltipDisplayerBehaviour
     public Collider AtlasBounds;
     [Tooltip("The point at which the canvas camera will reset. Best is to put it near the start noe of the atlas")]
     public Transform OriginPoint;
+    [Tooltip("A follow camera brain reference in the atlas scene")]
+    [SerializeField] private CinemachineFollow _followRef;
     [Header("Base Prefabs")]
     [Tooltip("Prefab used to spawn new node connections")]
     [SerializeField] private AtlasNodeConnectionBehaviour _connectionBase;
     private List<AtlasNodeConnectionBehaviour> _currentlyDisplayedConnections;
+    public bool NodesBig { get; private set; }
     #endregion
 
     #region Mono
@@ -37,6 +42,9 @@ public class AscensionAtlasBehaviour : TooltipDisplayerBehaviour
         _currentlyDisplayedNodes = GetComponentsInChildren<AtlasNodeBehaviour>().ToList();
         _untilTooltipDisplaytimer = 0;
         _currentlyDisplayedConnections = new();
+    }
+    private void Start()
+    {
         SetUpConnections();
     }
     protected void Update()
@@ -56,6 +64,35 @@ public class AscensionAtlasBehaviour : TooltipDisplayerBehaviour
                 if(!_previouslyHoveredNode.IsActive)
                 {
                     _currentTooltip.AddCost(_aelionEidosSprite, _previouslyHoveredNode.PerkSO.EidosCost);
+                }
+            }
+        }
+        if(_followRef != null)
+        {
+            if(_followRef.FollowOffset.y > BIG_NODES_TRESHOLD)
+            {
+                NodesBig = true;
+                foreach(var con in _currentlyDisplayedConnections)
+                {
+                    con.SetBig(true);
+                }
+                var patterns = GetComponentsInChildren<AtlasRunicPatternBehaviour>();
+                foreach (var pattern in patterns)
+                {
+                    pattern.SetSmallDisplay(false);
+                }
+            }
+            else
+            {
+                NodesBig = false;
+                foreach (var con in _currentlyDisplayedConnections)
+                {
+                    con.SetBig(false);
+                }
+                var patterns = GetComponentsInChildren<AtlasRunicPatternBehaviour>();
+                foreach (var pattern in patterns)
+                {
+                    pattern.SetSmallDisplay(true);
                 }
             }
         }
@@ -198,10 +235,14 @@ public class AscensionAtlasBehaviour : TooltipDisplayerBehaviour
                 alreadyCheckedList.Add(node);
                 foreach(var childNode in node.ChildNodes)
                 {
-                    var connection = Instantiate(_connectionBase, _connectionsLayer);
-                    connection.SetNodes(node, childNode);
-                    connection.SetActivated(node.IsActive && childNode.IsActive);
-                    _currentlyDisplayedConnections.Add(connection);
+                    //check not to spawn regular connections inside runic patterns
+                    if (node.IsInRunicPattern == false || childNode.IsInRunicPattern == false)
+                    {
+                        var connection = Instantiate(_connectionBase, _connectionsLayer);
+                        connection.SetNodes(node, childNode);
+                        connection.SetActivated(node.IsActive && childNode.IsActive);
+                        _currentlyDisplayedConnections.Add(connection);
+                    }
                 }
             }
         }
@@ -213,6 +254,11 @@ public class AscensionAtlasBehaviour : TooltipDisplayerBehaviour
         {
             _currentlyDisplayedConnections.Remove(connection);
             Destroy(connection.gameObject);
+        }
+        var patterns = GetComponentsInChildren<AtlasRunicPatternBehaviour>();
+        foreach(var pattern in patterns)
+        {
+            pattern.CheckActivation(this, EventArgs.Empty);
         }
     }
     public bool CheckChainUnlockCondition(AtlasNodeBehaviour atlasNodeBehaviour)

@@ -14555,10 +14555,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WhirlwindPullEffect
   EffectSO: {fileID: 11400000, guid: 8b467f6204e821246869891c6e308245, type: 2}
-  TimeLeft: 0.35
+  TimeLeft: 1
   Stacks: 1
   ArcHeight: 1
   MinDistance: 3
+  HoldKinematicTime: 0.5
   BerserkerPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &5157597904097546993
 GameObject:
