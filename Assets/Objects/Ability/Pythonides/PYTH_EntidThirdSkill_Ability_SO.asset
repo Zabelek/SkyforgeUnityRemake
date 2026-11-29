@@ -12,15 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c62e7517ac2bf5a41906d4a6e174bacb, type: 3}
   m_Name: PYTH_EntidThirdSkill_Ability_SO
   m_EditorClassIdentifier: Assembly-CSharp::AbilitySO
+  ID: Base_PYTH_PowerfulStep
   AttackTimerNext: 3
   AttackTimerMax: 12
   IsSkill: 1
   Icon: {fileID: 0}
+  UpgradedIcon: {fileID: 0}
+  EscapeIcon: {fileID: 0}
   StateType: 0
   Name: Powerful Step
   Description: Steps into the ground, dealing huge damage and slowing enemies.
-  Class: 
+  HeroClass: {fileID: 0}
   DamageMultiplier: 1
   ManaCost: 0
   AbilityWeight: 0
   Cooldown: 22
+  UpgradedCooldown: 0
+  EscapeCooldown: 0

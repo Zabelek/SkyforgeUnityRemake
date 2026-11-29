@@ -78,6 +78,7 @@ MonoBehaviour:
   - {fileID: 6643361824884700392}
   - {fileID: 6614340897033227572}
   GUIPanel: {fileID: 6076825808263832273}
+  Number: 0
 --- !u!1 &281115909820346305
 GameObject:
   m_ObjectHideFlags: 0
@@ -602,6 +603,7 @@ MonoBehaviour:
   _lockableComboAbilities:
   - {fileID: 3671157206144860435}
   GUIPanel: {fileID: 3535078935679664170}
+  Number: 1
 --- !u!1 &4993135892055097742
 GameObject:
   m_ObjectHideFlags: 0

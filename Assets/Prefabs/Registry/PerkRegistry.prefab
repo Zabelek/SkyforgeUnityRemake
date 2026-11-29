@@ -109,3 +109,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f893120721110a64f9cdd2cadd1b146c, type: 2}
   PerkSets:
   - {fileID: 11400000, guid: b2a8c8e6631a1d0468e6f443b2111dad, type: 2}
+  - {fileID: 11400000, guid: 369a39e55b6dec645b7340362da27112, type: 2}

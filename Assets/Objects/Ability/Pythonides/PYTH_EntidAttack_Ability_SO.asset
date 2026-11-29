@@ -12,15 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c62e7517ac2bf5a41906d4a6e174bacb, type: 3}
   m_Name: PYTH_EntidAttack_Ability_SO
   m_EditorClassIdentifier: Assembly-CSharp::AbilitySO
+  ID: Base_PYTH_EntidAttack
   AttackTimerNext: 1
   AttackTimerMax: 2.1
   IsSkill: 0
   Icon: {fileID: 0}
+  UpgradedIcon: {fileID: 0}
+  EscapeIcon: {fileID: 0}
   StateType: 0
-  Name: Dione Attack
+  Name: Entid Attack
   Description: Deals some damage to enemy.
-  Class: 
+  HeroClass: {fileID: 0}
   DamageMultiplier: 1
   ManaCost: 0
   AbilityWeight: 0
   Cooldown: 0
+  UpgradedCooldown: 0
+  EscapeCooldown: 0

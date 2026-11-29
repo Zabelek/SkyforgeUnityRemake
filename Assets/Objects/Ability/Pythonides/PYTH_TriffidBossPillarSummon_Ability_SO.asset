@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c62e7517ac2bf5a41906d4a6e174bacb, type: 3}
   m_Name: PYTH_TriffidBossPillarSummon_Ability_SO
   m_EditorClassIdentifier: Assembly-CSharp::AbilitySO
+  ID: Base_PYTH_PillarSummon
   AttackTimerNext: 4
   AttackTimerMax: 4.2
   IsSkill: 1

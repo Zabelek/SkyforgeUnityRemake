@@ -15,10 +15,14 @@ MonoBehaviour:
   ID: Base_Berserker_Firestorm
   Stat: 0
   Value: 0
+  IsPercent: 0
   Functional: 1
   Name: Firestorm
-  Description: 'Unlocks Berserker''s ability: Firestorm'
+  Description: Once the bar is filled, Whirlwind transforms into Firestorm, dealing
+    double damage per hit and lasting twice as long. Firestorm does not consume Rage.
   HeroClass: {fileID: 11400000, guid: 0cfdc7a2e0d2b0b4cbb4ce0d3824cbcf, type: 2}
-  EscapeCooldown: 0
   EidosCost: 8
   AtlasIcon: 0
+  CustomAtlasIcon: {fileID: 0}
+  SymbolIcon: {fileID: 21300000, guid: 434a75e0aabac8346ba9117079712f9d, type: 3}
+  VisibleAsTalent: 1

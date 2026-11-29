@@ -88,22 +88,22 @@ public class CinemachineCustomZoom : MonoBehaviour
                 _destinationZ = _minDistanceZ;
             else if (_destinationZ > _maxDistanceZ)
                 _destinationZ = _maxDistanceZ;
-        }
-        if (_destinationY != _cameraNormal.FollowOffset.y || _destinationZ != _cameraNormal.FollowOffset.z )
-        {
-            for (int i = 0; i < _easeSpeed; i++)
+            if (_destinationY != _cameraNormal.FollowOffset.y || _destinationZ != _cameraNormal.FollowOffset.z)
             {
-                var currentAmountZ = (((_destinationZ) - _cameraNormal.FollowOffset.z) * Time.deltaTime);
-                var currentAmountY = (((_destinationY) - _cameraNormal.FollowOffset.y) * Time.deltaTime);
-                _cameraNormal.FollowOffset = new Vector3(_cameraNormal.FollowOffset.x, _cameraNormal.FollowOffset.y + currentAmountY,
-                    _cameraNormal.FollowOffset.z + currentAmountZ);
-                if (Mathf.Abs(currentAmountZ) + Mathf.Abs(currentAmountY) < _stopEaseTreshold)
+                for (int i = 0; i < _easeSpeed; i++)
                 {
-                    _cameraNormal.FollowOffset = new Vector3(_cameraNormal.FollowOffset.x, _destinationY, _destinationZ);
-                    break;
+                    var currentAmountZ = (((_destinationZ) - _cameraNormal.FollowOffset.z) * Time.deltaTime);
+                    var currentAmountY = (((_destinationY) - _cameraNormal.FollowOffset.y) * Time.deltaTime);
+                    _cameraNormal.FollowOffset = new Vector3(_cameraNormal.FollowOffset.x, _cameraNormal.FollowOffset.y + currentAmountY,
+                        _cameraNormal.FollowOffset.z + currentAmountZ);
+                    if (Mathf.Abs(currentAmountZ) + Mathf.Abs(currentAmountY) < _stopEaseTreshold)
+                    {
+                        _cameraNormal.FollowOffset = new Vector3(_cameraNormal.FollowOffset.x, _destinationY, _destinationZ);
+                        break;
+                    }
                 }
             }
-        }
+        }       
     }
     public void SetRadius(float camFreezeRadiusValue)
     {

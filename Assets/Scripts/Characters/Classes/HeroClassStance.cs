@@ -11,6 +11,8 @@ public class HeroClassStance : MonoBehaviour
     [SerializeField] private LockableAbility[] _lockableComboAbilities;
     [Tooltip("Abilities panel that will be desplayed at the bottom of the screen when the stance is picked.")]
     public GUIAbilitiesPanel GUIPanel;
+    [Tooltip("For now, it's only used so that the abilities view knows which stance is which. Has to be unique within the class.")]
+    public short Number;
     #endregion
 
     #region Mono

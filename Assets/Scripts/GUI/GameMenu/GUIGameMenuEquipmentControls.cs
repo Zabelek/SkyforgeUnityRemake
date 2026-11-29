@@ -152,6 +152,10 @@ public class GUIGameMenuEquipmentControls : TooltipDisplayerBehaviour
     {
         _rebirthPanel.CloseRebirthView(true, false);
     }
+    public HeroStats GetHeroStats()
+    {
+        return _playerVisual.Stats as HeroStats;
+    }
     #endregion
 
     #region EventHandlers

@@ -15,6 +15,8 @@ public class HealingOrbBehaviour : MonoBehaviour
     private float _currentLifetime;
     //sometomes healing triggers twice for some reason
     private bool _alreadyHealedDebug;
+    [Tooltip("After spqawn, this will be a time delay until the playec ran be healed")]
+    [SerializeField] private float _initTime;
     #endregion
 
     #region Mono
@@ -35,6 +37,8 @@ public class HealingOrbBehaviour : MonoBehaviour
         {
             Destroy(this.transform.parent.gameObject);
         }
+        if (_initTime > 0)
+            _initTime -= Time.fixedDeltaTime;
     }
     #endregion
 
@@ -61,7 +65,7 @@ public class HealingOrbBehaviour : MonoBehaviour
     #region EventHandlers
     private void OnTriggerEnter(Collider other)
     {
-        if(CharacterBehaviour.FindCharacterInCollider(other, out CharacterBehaviour character) == true && character is HeroBehaviour)
+        if(_initTime <= 0 && CharacterBehaviour.FindCharacterInCollider(other, out CharacterBehaviour character) == true && character is HeroBehaviour)
         {
             HealHero(character as HeroBehaviour);
         }

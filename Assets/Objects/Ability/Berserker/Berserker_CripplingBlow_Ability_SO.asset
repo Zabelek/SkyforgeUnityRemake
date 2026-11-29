@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c62e7517ac2bf5a41906d4a6e174bacb, type: 3}
   m_Name: Berserker_CripplingBlow_Ability_SO
   m_EditorClassIdentifier: Assembly-CSharp::AbilitySO
+  ID: Base_Berserker_CripplingBlow
   AttackTimerNext: 3.9
   AttackTimerMax: 4.3
   IsSkill: 1
@@ -20,8 +21,8 @@ MonoBehaviour:
   EscapeIcon: {fileID: 0}
   StateType: 0
   Name: Crippling Blow
-  Description: Inflicts $X damage to the enemy in total (hold down the button) and
-    stuns them for 2 seconds.
+  Description: Inflicts $Z - $W damage to the enemy in total (hold down the button)
+    and stuns them for 2 seconds.
   HeroClass: {fileID: 11400000, guid: 0cfdc7a2e0d2b0b4cbb4ce0d3824cbcf, type: 2}
   DamageMultiplier: 6
   ManaCost: 0
@@ -29,3 +30,4 @@ MonoBehaviour:
   Cooldown: 12
   UpgradedCooldown: 0
   EscapeCooldown: 0
+  DescriptionDamageMultiplier: 4

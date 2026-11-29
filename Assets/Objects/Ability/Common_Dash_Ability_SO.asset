@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c62e7517ac2bf5a41906d4a6e174bacb, type: 3}
   m_Name: Common_Dash_Ability_SO
   m_EditorClassIdentifier: Assembly-CSharp::AbilitySO
+  ID: Base_Dash
   AttackTimerNext: 0.3
   AttackTimerMax: 0.4
   IsSkill: 1
@@ -21,7 +22,7 @@ MonoBehaviour:
   StateType: 0
   Name: Dash
   Description: Dashes
-  Class: 
+  HeroClass: {fileID: 0}
   DamageMultiplier: 1
   ManaCost: 0
   AbilityWeight: 0

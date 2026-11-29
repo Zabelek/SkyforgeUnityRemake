@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c62e7517ac2bf5a41906d4a6e174bacb, type: 3}
   m_Name: Berserker_GladiatorEnd_Ability_SO
   m_EditorClassIdentifier: Assembly-CSharp::AbilitySO
+  ID: Base_Berserker_EndGladiator
   AttackTimerNext: 0.05
   AttackTimerMax: 0.06
   IsSkill: 1

@@ -18,9 +18,12 @@ MonoBehaviour:
   IsPercent: 0
   Functional: 0
   Name: Emblems of Destruction
-  Description: Unlocks Emblems of Destruction in Abilities Menu
+  Description: When you attack and kill enemies, you can get an Emblem of Destruction
+    from them.\n\nWhen the Emblem is picked up, it explodes and inflicts $X-$Y damage
+    to enemies in a 10 yard radius.\n\nOnly one common symbol can be active in every
+    category.
   HeroClass: {fileID: 0}
   EidosCost: 15
   AtlasIcon: 2
   CustomAtlasIcon: {fileID: 0}
-  SymbolIcon: {fileID: 0}
+  SymbolIcon: {fileID: 21300000, guid: 60a88a0e18d3be94e864ee3e5c350a80, type: 3}

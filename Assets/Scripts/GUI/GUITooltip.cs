@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq;
 using TMPro;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -75,6 +76,12 @@ public class GUITooltip : MonoBehaviour
     public void SetDescription(string description)
     {
         _descriptionText.text = description;
+        GetComponent<VerticalLayoutGroup>().reverseArrangement = true;
+        StartCoroutine(RebuildLayout());
+    }
+    public void SetDescription(AbilitySO ability, HeroStats stats)
+    {
+        _descriptionText.text = FormatAbilityTextRegularDamaage(ability.Description, ability.DamageMultiplier, ability.DescriptionDamageMultiplier, stats);
         GetComponent<VerticalLayoutGroup>().reverseArrangement = true;
         StartCoroutine(RebuildLayout());
     }
@@ -239,6 +246,18 @@ public class GUITooltip : MonoBehaviour
         }
         else
             _addInfoTopText.gameObject.SetActive(false);
+    }
+    private string FormatAbilityTextRegularDamaage(string text, float damageMultiplier, float descriptionDamageMultiplier, HeroStats stats)
+    {
+        var damageMin = "<color=yellow>" + (int)(damageMultiplier * stats.BaseDamage) + "</color>";
+        var damageMax = "<color=yellow>" + (int)(damageMultiplier * (stats.BaseDamage + stats.MaxDamage)) + "</color>";
+        var damageMinDesc = "<color=yellow>" + (int)(damageMultiplier * stats.BaseDamage * descriptionDamageMultiplier) + "</color>";
+        var damageMaxDesc = "<color=yellow>" + (int)(damageMultiplier * (stats.BaseDamage + stats.MaxDamage) * descriptionDamageMultiplier) + "</color>";
+        var ret = text.Replace("$X", damageMin);
+        ret = ret.Replace("$Y", damageMax);
+        ret = ret.Replace("$Z", damageMinDesc);
+        ret = ret.Replace("$W", damageMaxDesc);
+        return ret;
     }
     #endregion
 }

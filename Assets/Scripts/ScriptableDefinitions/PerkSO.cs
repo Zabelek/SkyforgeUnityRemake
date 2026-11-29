@@ -36,4 +36,5 @@ public class PerkSO : ScriptableObject
     [Header("GUI")]
     [Tooltip("If the perk unlocks a symbol that can be picked from the Abilities menu")]
     public Sprite SymbolIcon;
+    public bool VisibleAsTalent = false;
 }

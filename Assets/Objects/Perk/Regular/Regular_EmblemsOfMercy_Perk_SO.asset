@@ -18,9 +18,11 @@ MonoBehaviour:
   IsPercent: 0
   Functional: 0
   Name: Emblems of Mercy
-  Description: Unlocks Emblems of Mercy in Abilities Menu
+  Description: When you attack and kill enemies, you can get an Emblem of Mercy from
+    them.\n\nWhen the Emblem is picked up, you restore 5% health to the most wounded
+    group member.\n\nOnly one common symbol can be active in every category.
   HeroClass: {fileID: 0}
   EidosCost: 15
   AtlasIcon: 2
   CustomAtlasIcon: {fileID: 0}
-  SymbolIcon: {fileID: 0}
+  SymbolIcon: {fileID: 21300000, guid: 00e1a93ea13b8b545812a4e1db2be7d0, type: 3}

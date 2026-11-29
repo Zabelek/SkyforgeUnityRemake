@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c62e7517ac2bf5a41906d4a6e174bacb, type: 3}
   m_Name: Berserker_DestructiveAttack_Ability_SO
   m_EditorClassIdentifier: Assembly-CSharp::AbilitySO
+  ID: Base_Berserker_DestructiveAttack
   AttackTimerNext: 1
   AttackTimerMax: 1.4
   IsSkill: 0
@@ -22,9 +23,9 @@ MonoBehaviour:
   Name: Destructive Attack
   Description: 'Has two charge levels:\n\nDestructive Strike: Inflicts $X-$Y damage
     to all enemies in a 4 yard radius and makes them 30% more vulnerable to damage
-    from Berserker''s attacks for 25 seconds.\nDestructive Wave: Inflicts $X-$Y damage
-    to all enemies within a 30 yard radius in front of the character and makes them
-    30% more vulnerable to damage from Berserker''s attacks for 25 seconds.'
+    from Berserker''s attacks for 25 seconds.\n\nDestructive Wave: Inflicts $Z-$W
+    damage to all enemies within a 30 yard radius in front of the character and makes
+    them 30% more vulnerable to damage from Berserker''s attacks for 25 seconds.'
   HeroClass: {fileID: 11400000, guid: 0cfdc7a2e0d2b0b4cbb4ce0d3824cbcf, type: 2}
   DamageMultiplier: 1.5
   ManaCost: 0
@@ -32,3 +33,4 @@ MonoBehaviour:
   Cooldown: 0
   UpgradedCooldown: 0
   EscapeCooldown: 0
+  DescriptionDamageMultiplier: 2

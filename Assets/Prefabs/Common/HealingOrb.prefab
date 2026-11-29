@@ -5148,6 +5148,7 @@ MonoBehaviour:
   _healingEffect: {fileID: 4501641833650973118}
   _lifetime: 30
   _startFadingTimer: 15
+  _initTime: 0.5
 --- !u!135 &5017217341938281634
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -10154,6 +10155,11 @@ MonoBehaviour:
   m_ShapeWidth: -1
   m_ShapeHeight: -1
   m_AspectRatio: -1
+  m_Version: 14
+  m_ObsoleteShadowResolutionTier: 1
+  m_ObsoleteUseShadowQualitySettings: 0
+  m_ObsoleteCustomShadowResolution: 512
+  m_ObsoleteContactShadows: 0
   m_SpotIESCutoffPercent: 100
   m_LightDimmer: 1
   m_VolumetricDimmer: 1
@@ -10268,11 +10274,6 @@ MonoBehaviour:
   m_AreaLightEmissiveMeshShadowCastingMode: 0
   m_AreaLightEmissiveMeshMotionVectorGenerationMode: 0
   m_AreaLightEmissiveMeshLayer: -1
-  m_Version: 14
-  m_ObsoleteShadowResolutionTier: 1
-  m_ObsoleteUseShadowQualitySettings: 0
-  m_ObsoleteCustomShadowResolution: 512
-  m_ObsoleteContactShadows: 0
 --- !u!1 &8872913663681269384
 GameObject:
   m_ObjectHideFlags: 0
@@ -10376,3 +10377,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 904ba2e2cc3768041a77c3e2eca06a07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleLookAtCamera
+  _camera: {fileID: 0}

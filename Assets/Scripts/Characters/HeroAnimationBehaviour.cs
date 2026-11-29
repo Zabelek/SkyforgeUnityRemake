@@ -26,5 +26,9 @@ public class HeroAnimationBehaviour : CharacterAnimationBehaviour
         _animator.SetTrigger("WeaponDraw"); 
         _animator.SetBool("IsWeaponOut", true);
     }
+    public void PlayConsumableUse()
+    {
+        _animator.SetTrigger("Consumable");
+    }
     #endregion
 }

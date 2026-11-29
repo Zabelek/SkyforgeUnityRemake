@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c62e7517ac2bf5a41906d4a6e174bacb, type: 3}
   m_Name: Berserker_CrushingThrow_Ability_SO
   m_EditorClassIdentifier: Assembly-CSharp::AbilitySO
+  ID: Base_Berserker_CrushingThrow
   AttackTimerNext: 2.3
   AttackTimerMax: 2.5
   IsSkill: 0

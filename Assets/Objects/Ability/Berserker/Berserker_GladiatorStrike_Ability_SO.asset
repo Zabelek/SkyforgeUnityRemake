@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c62e7517ac2bf5a41906d4a6e174bacb, type: 3}
   m_Name: Berserker_GladiatorStrike_Ability_SO
   m_EditorClassIdentifier: Assembly-CSharp::AbilitySO
+  ID: Base_Berserker_GladiatorStrike
   AttackTimerNext: 0.95
   AttackTimerMax: 1.3
   IsSkill: 0
@@ -20,8 +21,8 @@ MonoBehaviour:
   EscapeIcon: {fileID: 0}
   StateType: 0
   Name: Gladiator Strike
-  Description: Deals $X damage to the target. If the target is too far away, Berserker
-    leaps towards it.
+  Description: Deals $Z - $W damage to the target. If the target is too far away,
+    Berserker leaps towards it.
   HeroClass: {fileID: 11400000, guid: 0cfdc7a2e0d2b0b4cbb4ce0d3824cbcf, type: 2}
   DamageMultiplier: 3
   ManaCost: 0
@@ -29,3 +30,4 @@ MonoBehaviour:
   Cooldown: 0
   UpgradedCooldown: 0
   EscapeCooldown: 0
+  DescriptionDamageMultiplier: 3

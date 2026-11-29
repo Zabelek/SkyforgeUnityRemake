@@ -23,6 +23,7 @@ public class TooltipDisplayerBehaviour : MonoBehaviour
     #region Methods
     protected virtual void SetUpNewTooltip()
     {
+        DestroyCurrentTooltip();
         _currentTooltip = Instantiate(_tooltipBase, _tooltipsParent);
         _currentTooltip.SetCanvas(_tooltipCanvas);
     }

@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 public class GUICommonButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
 {
     #region Variables
-    public EventHandler OnClick;
+    public EventHandler OnClick, OnEnter, OnExit;
     [Header("Common Button Variables")]
     [SerializeField] protected TextMeshProUGUI _textBox;
     [SerializeField] protected CanvasGroup _normalBackground, _greyBackground, _highlight;
@@ -28,6 +28,12 @@ public class GUICommonButton : MonoBehaviour, IPointerEnterHandler, IPointerExit
     {
         OnPointerExit(null);
     }
+    private void OnDestroy()
+    {
+        OnClick = null;
+        OnEnter = null;
+        OnExit = null;
+    }
     #endregion
 
     #region Mathods
@@ -35,13 +41,17 @@ public class GUICommonButton : MonoBehaviour, IPointerEnterHandler, IPointerExit
     {
         if(locked)
         {
-            _normalBackground.gameObject.SetActive(false);
-            _greyBackground.gameObject.SetActive(true);
+            if(_normalBackground!= null)
+                _normalBackground.gameObject.SetActive(false);
+            if (_greyBackground != null)
+                _greyBackground.gameObject.SetActive(true);
         }
         else
         {
-            _normalBackground.gameObject.SetActive(true);
-            _greyBackground.gameObject.SetActive(false);
+            if (_normalBackground != null)
+                _normalBackground.gameObject.SetActive(true);
+            if (_greyBackground != null)
+                _greyBackground.gameObject.SetActive(false);
         }
         _isLocked = locked;
     }
@@ -49,23 +59,28 @@ public class GUICommonButton : MonoBehaviour, IPointerEnterHandler, IPointerExit
     {
         if(!_isLocked)
         {
-            _highlight.alpha = 0.06f;
+            if(_highlight!= null)
+                _highlight.alpha = 0.06f;
             _isMouseOver = true;
+            OnEnter?.Invoke(this, EventArgs.Empty);
         }
     }
     public void OnPointerExit(PointerEventData eventData)
     {
         if (!_isLocked)
         {
-            _highlight.alpha = 0;
+            if (_highlight != null)
+                _highlight.alpha = 0;
             _isMouseOver = false;
+            OnExit?.Invoke(this, EventArgs.Empty);
         }
     }
     public void OnPointerDown(PointerEventData eventData)
     {
         if (!_isLocked)
         {
-            _highlight.alpha = 0.12f;
+            if (_highlight != null)
+                _highlight.alpha = 0.12f;
         }
     }
     public void OnPointerUp(PointerEventData eventData)
@@ -74,13 +89,21 @@ public class GUICommonButton : MonoBehaviour, IPointerEnterHandler, IPointerExit
         {
             if (_isMouseOver)
             {
-                SoundManager.UIInstance.PlayGlobalSFX(_clickSound);
-                _highlight.alpha = 0.06f;
+                if (_clickSound != null)
+                    SoundManager.UIInstance.PlayGlobalSFX(_clickSound);
+                if (_highlight != null)
+                    _highlight.alpha = 0.06f;
                 OnClick?.Invoke(this, EventArgs.Empty);
             }
-            else
+            else if (_highlight != null)
                 _highlight.alpha = 0f;
         }
+    }
+    public void ClearAllListeners()
+    {
+        OnClick = null;
+        OnEnter = null;
+        OnExit = null;
     }
     #endregion
 }
