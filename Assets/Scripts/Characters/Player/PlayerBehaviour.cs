@@ -89,6 +89,9 @@ public class PlayerBehaviour : HeroBehaviour
         {
             if (CanAct())
             {
+                if (!IsDead && GetHeroClass().TryPerformExternalAbility(0))
+                {
+                }
                 if (!IsDead && GetHeroClass().TryPerformEscapeAbility())
                 {
                 }
@@ -453,6 +456,8 @@ public class PlayerBehaviour : HeroBehaviour
                 }
             }
         }
+        //makes sure the player will start to heal with normal values
+        ResetOffCombatHealing();
     }
     public override void AddPerk(PerkSO perkSO, bool autoEnable, bool saveToProfile = false)
     {
@@ -461,6 +466,8 @@ public class PlayerBehaviour : HeroBehaviour
         {
             SkyforgeLoader.CurrentProfile.AcquiredPerks.Add(new UserProfile.PerkState() { PerkID = perkSO.ID, Enabled = true });
         }
+        //makes sure the player will start to heal with normal values
+        ResetOffCombatHealing();
     }
     protected override void ChangeClass(HeroClassBehaviour nextClass)
     {
@@ -527,6 +534,8 @@ public class PlayerBehaviour : HeroBehaviour
                 EquipArtifact(null, null);
             }
         }
+        //makes sure the player will start to heal with normal values
+        ResetOffCombatHealing();
     }
     #endregion
 }

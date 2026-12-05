@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class BerserkerClassBehaviour : HeroClassBehaviour
@@ -129,7 +130,17 @@ public class BerserkerClassBehaviour : HeroClassBehaviour
             }
         }
     }
-    public override void ManageAddedPerk(PerkSO perk)
+    public override async Task ManageAddedPerk(PerkSO perk)
+    {
+        await base.ManageAddedPerk(perk);
+        InternalHandlePerks(perk);
+    }
+    public override void ManageRemovedPerk(PerkSO perk)
+    {
+        base.ManageRemovedPerk(perk);
+        InternalHandlePerks(perk);
+    }
+    private void InternalHandlePerks(PerkSO perk)
     {
         if (perk.ID == "Base_Berserker_CripplingBlow")
             UnlockAbilityFromPerk(perk.ID, "Crippling Blow");
@@ -141,7 +152,7 @@ public class BerserkerClassBehaviour : HeroClassBehaviour
             UnlockAbilityFromPerk(perk.ID, "Thundering Roar");
         if (perk.ID == "Base_Berserker_Gladiator")
             UnlockAbilityFromPerk(perk.ID, "Gladiator");
-        if(perk.ID == "Base_Berserker_Firestorm")
+        if (perk.ID == "Base_Berserker_Firestorm")
         {
             if (_hero.GetPerk("Base_Berserker_Firestorm")?.Enabled == true)
             {
@@ -159,10 +170,6 @@ public class BerserkerClassBehaviour : HeroClassBehaviour
             else
                 _hero.RemoveEffect(_thrillOfVictoryEffect);
         }
-    }
-    public override void ManageRemovedPerk(PerkSO perk)
-    {
-        ManageAddedPerk(perk);
     }
     public override void RightReleasePerformed()
     {

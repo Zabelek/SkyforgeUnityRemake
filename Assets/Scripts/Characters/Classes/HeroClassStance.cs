@@ -50,7 +50,7 @@ public class HeroClassStance : MonoBehaviour
         }
         else
         {
-            lAbility = _lockableComboAbilities.FirstOrDefault(ab => ab.Ability.AbilitySO.StateType == HeroClassBehaviour.ComboState.N && ab.Unlocked);
+            lAbility = _lockableComboAbilities.FirstOrDefault(ab => (ab.Ability.AbilitySO.StateType == HeroClassBehaviour.ComboState.N || ab.Ability.AbilitySO.StateType == HeroClassBehaviour.ComboState.B) && ab.Unlocked);
             if(lAbility != null)
             {
                 ability = lAbility.Ability;

@@ -28,6 +28,8 @@ public class AscensionAtlasBehaviour : TooltipDisplayerBehaviour
     public Transform OriginPoint;
     [Tooltip("A follow camera brain reference in the atlas scene")]
     [SerializeField] private CinemachineFollow _followRef;
+    [Tooltip("To provide up t date stats of the player character")]
+    [SerializeField] private GUIGameMenuEquipmentControls _equipmentControls;
     [Header("Base Prefabs")]
     [Tooltip("Prefab used to spawn new node connections")]
     [SerializeField] private AtlasNodeConnectionBehaviour _connectionBase;
@@ -59,7 +61,7 @@ public class AscensionAtlasBehaviour : TooltipDisplayerBehaviour
                 _currentTooltip = Instantiate(_tooltipBase, _tooltipLayer);
                 _currentTooltip.SetCanvas(_tooltipCanvas);
                 _currentTooltip.SetTitle(_previouslyHoveredNode.PerkSO.Name);
-                _currentTooltip.SetDescription(FormatPerkDesription(_previouslyHoveredNode.PerkSO));
+                _currentTooltip.SetDescription(_previouslyHoveredNode.PerkSO, _equipmentControls.GetHeroStats(), FormatPerkDesription(_previouslyHoveredNode.PerkSO));
                 _currentTooltip.SetTitleImage(IconBallSprite);
                 if(!_previouslyHoveredNode.IsActive)
                 {
@@ -113,7 +115,7 @@ public class AscensionAtlasBehaviour : TooltipDisplayerBehaviour
     {
         base.SetUpNewTooltip();
         _currentTooltip.SetTitle(_previouslyHoveredNode.PerkSO.Name);
-        _currentTooltip.SetDescription(FormatPerkDesription(_previouslyHoveredNode.PerkSO));
+        _currentTooltip.SetDescription(_previouslyHoveredNode.PerkSO, _equipmentControls.GetHeroStats(), FormatPerkDesription(_previouslyHoveredNode.PerkSO));
         _currentTooltip.SetTitleImage(IconBallSprite);
         if (!_previouslyHoveredNode.IsActive)
         {

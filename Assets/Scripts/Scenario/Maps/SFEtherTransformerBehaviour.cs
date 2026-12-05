@@ -49,6 +49,7 @@ public class SFEtherTransformerBehaviour : GIItemDragBehaviour, IPlayerInteracta
     #endregion
 
     #region LogicVariables
+    public event EventHandler OnInteractionEvent;
     //Amount variables are the ones indicatinh how much energi is in the storage (bottom left side of the screen)
     public float KingEnergyAmount { get; set; }    
     public float AssasinEnergyAmount { get; set; }    
@@ -361,6 +362,7 @@ public class SFEtherTransformerBehaviour : GIItemDragBehaviour, IPlayerInteracta
     }
     public void Interact(PlayerBehaviour player)
     {
+        OnInteractionEvent?.Invoke(this, EventArgs.Empty);
         _ = ScheduleInterfaceTransition();
         PrepareInterfaceOnInteraction();
     }

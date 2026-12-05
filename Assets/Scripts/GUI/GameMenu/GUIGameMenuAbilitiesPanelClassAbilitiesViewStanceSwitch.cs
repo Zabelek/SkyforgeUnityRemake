@@ -5,7 +5,7 @@ public class GUIGameMenuAbilitiesPanelClassAbilitiesViewStanceSwitch : MonoBehav
 {
     //The name of this class made me rethink my life decissions...
     #region Variables
-    [Tooltip("Hasd to be the same as the number of the stance in class prefab")]
+    [Tooltip("Has to be the same as the number of the stance in class prefab")]
     public short Number;
     [SerializeField] private Transform _comboAbilitiesParent, _normalAbilitiesParent;
     [SerializeField] private GUIGameMenuAbilitiesPanelClassAbilitiesView _classView;

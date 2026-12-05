@@ -84,8 +84,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PLayerBehaviour
   CharacterSO: {fileID: 11400000, guid: d9f8168bb675ac9458005431dd974e89, type: 2}
-  _visualHitReceiver: {fileID: 6134968886135633701}
-  _outfitManager: {fileID: 8466891162552143893}
   RegisteredBones:
   - {fileID: 6681400759914222187}
   - {fileID: 2332806034950337994}
@@ -98,9 +96,12 @@ MonoBehaviour:
   FadedIntoScene: 1
   KillBelowScene: 1
   StartCombatProtectionTimer: 0
+  LeftHandBone: {fileID: 601650096194741344}
+  RightHandBone: {fileID: 7830995942496284071}
+  HeadBone: {fileID: 2285155628324596835}
   _weaponTransformSlot: {fileID: 867769291081085646}
   _heroClass: {fileID: 151332952593115132}
-  _isMenuPreview: 0
+  IsMenuPreview: 0
   _inputBehaviour: {fileID: 0}
   _camera: {fileID: 0}
   _debugWeaponSlot: {fileID: 11400000, guid: 61c775d62da885245a62a7c96c184e81, type: 2}
@@ -207,7 +208,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VisualHitReceiver
   _hitEffectMeelee: {fileID: 8899768855742941397, guid: e2bec2ff9659678468238d034466321c, type: 3}
   _hitEffectRanged: {fileID: 8899768855742941397, guid: d7112f60a2648974586af12a7ca2e9a6, type: 3}
-  _character: {fileID: 4824677759935970660}
 --- !u!1 &6634736788949711762
 GameObject:
   m_ObjectHideFlags: 0
@@ -1040,6 +1040,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 3749018652421426642}
   m_SourcePrefab: {fileID: 100100000, guid: 08858ad21b721a545927f5f34d7eca6c, type: 3}
+--- !u!4 &601650096194741344 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1190368345103195972, guid: 08858ad21b721a545927f5f34d7eca6c, type: 3}
+  m_PrefabInstance: {fileID: 1791434436323752740}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1449347577005180533 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 08858ad21b721a545927f5f34d7eca6c, type: 3}
@@ -1080,7 +1085,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationBehaviour
   _animator: {fileID: 5238833748354111201}
-  _character: {fileID: 4824677759935970660}
 --- !u!137 &2054155597150948134 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 314591721594466306, guid: 08858ad21b721a545927f5f34d7eca6c, type: 3}
@@ -1119,6 +1123,11 @@ Transform:
 --- !u!137 &7221710218771561652 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: -223808828698441840, guid: 08858ad21b721a545927f5f34d7eca6c, type: 3}
+  m_PrefabInstance: {fileID: 1791434436323752740}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7830995942496284071 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8390555137944229507, guid: 08858ad21b721a545927f5f34d7eca6c, type: 3}
   m_PrefabInstance: {fileID: 1791434436323752740}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &9061508047221933432 stripped

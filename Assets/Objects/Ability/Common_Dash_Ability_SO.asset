@@ -29,3 +29,5 @@ MonoBehaviour:
   Cooldown: 0.1
   UpgradedCooldown: 0
   EscapeCooldown: 0
+  DescriptionDamageMultiplier: 1
+  Address: Common_Ability_Dash_Prefab

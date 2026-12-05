@@ -50,6 +50,12 @@ public class GUIGameMenuAbilitiesPanelClassAbilitiesView : MonoBehaviour
                         var widget = Instantiate(_comboWidgetReference, stanceSwitch.GetComboAbilitiesParent());
                         widget.gameObject.SetActive(true);
                         widget.SetAbility(ability.Ability.AbilitySO);
+                        if(ability.Ability.AbilitySO.StateType == HeroClassBehaviour.ComboState.B)
+                        {
+                            var widget2 = Instantiate(_comboWidgetReference, stanceSwitch.GetComboAbilitiesParent());
+                            widget2.gameObject.SetActive(true);
+                            widget2.SetAbility(ability.Ability.AbilitySO, true);
+                        }
                     }
                     //abilities
                     else if(_abilityIcons.Any(a => a.CurrentAbility.ID == ability.Ability.AbilitySO.ID))

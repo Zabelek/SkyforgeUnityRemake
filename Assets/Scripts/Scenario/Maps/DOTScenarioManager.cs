@@ -41,14 +41,14 @@ public class DOTScenarioManager : ScenarioManager
         {
             _lootChest.gameObject.SetActive(true);
             _lootChestVisited.gameObject.SetActive(false);
-            _lootChest.OnChestOpenEvent += ChestOpenedAction;
+            _lootChest.OnInteractionEvent += ChestOpenedAction;
             SkyforgeLoader.CurrentProfile.StoryVariables.DivineObservatoryBossChestOpened = true;
         }
         else
         {
             _lootChest.gameObject.SetActive(false);
             _lootChestVisited.gameObject.SetActive(true);
-            _lootChestVisited.OnChestOpenEvent += ChestOpenedAction;
+            _lootChestVisited.OnInteractionEvent += ChestOpenedAction;
         }
     }
     protected override void Update()
@@ -142,6 +142,13 @@ public class DOTScenarioManager : ScenarioManager
         }
         if (_boss2.IsDead && Stage < 10)
         {
+            if (Quest != null)
+            {
+                foreach (var task in Quest.Stages.Last().Tasks)
+                {
+                    task.Complete();
+                }
+            }
             Stage = 10;
             _currentCutscene = _cutscenes[4];
             SkyforgeLoader.GameBeaten = true;
@@ -200,7 +207,7 @@ public class DOTScenarioManager : ScenarioManager
     {
         _chestOpened = true;
         _interface.ShowCharacterMessage(_chestVoicelines[1]);
-        _lootChest.OnChestOpenEvent -= ChestOpenedAction;
+        _lootChest.OnInteractionEvent -= ChestOpenedAction;
     }
     #endregion
 }

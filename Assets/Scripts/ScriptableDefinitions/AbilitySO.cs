@@ -37,4 +37,6 @@ public class AbilitySO : ScriptableObject
     public float EscapeCooldown = 0;
     [Tooltip("Only for description. If the full damage is combined from, for example, multishots, and you want to place full damage in the description, use this value and write $Z -for minimum damage, and $W - for max damage")]
     public float DescriptionDamageMultiplier = 1;
+    [Tooltip("Addressable address of the ability. It's only needed for non-class abilities that have to be dynamically added i.e. depending on perks.")]
+    public string Address;
 }

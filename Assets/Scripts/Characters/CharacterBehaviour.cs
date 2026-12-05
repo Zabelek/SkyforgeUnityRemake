@@ -10,6 +10,7 @@ public class CharacterBehaviour : MonoBehaviour
     //When a character is walking, it's speed is multiplied by this value
     public const float WALKING_SPEED_MOD = 0.3f;
     public const float INSTANT_DEATH_HEIGHT = -150;
+    public const float EMBLEM_DROP_CHANCE = 0.3f;
 
     #region Events
     public event EventHandler OnHurtEvent;
@@ -100,8 +101,8 @@ public class CharacterBehaviour : MonoBehaviour
     public bool CombatStance { get; protected set; }
     public List<CharacterBehaviour> ActiveEnemies { get; set; }
     //healing orbs dropping
-    private short _droppedHealingOrbsInTheFight;
-    private float _orbDroppingCollisionRadius;
+    private short _droppedUsableObjectssInTheFight;
+    private float _objectDroppingCollisionRadius;
     [Tooltip("By default, when the character appears in the scene, it fades in for a second. If you want to disable the fading animation, set this to false")]
     public bool FadedIntoScene = true;
     [Tooltip("If this variable is set to true, the character will be killed if they fall too low.")]
@@ -110,6 +111,14 @@ public class CharacterBehaviour : MonoBehaviour
     public float StartCombatProtectionTimer;
     //helps unify the physical radius reference
     public float DefaultRadius { get; private set; }
+    #endregion
+
+    #region BoneVariables
+    [Header("Bone References")]
+    [Tooltip("Some effects need to be attached to the right part of the creature's body. These variables make it easily accessible")]
+    public Transform LeftHandBone;
+    [Tooltip("Some effects need to be attached to the right part of the creature's body. These variables make it easily accessible")]
+    public Transform RightHandBone, HeadBone;
     #endregion
 
     #region Mono
@@ -125,6 +134,13 @@ public class CharacterBehaviour : MonoBehaviour
             Stats.ModifyAccordingToDifficultyLevel();
         }
         SetUpInternalReferences();
+        if (LeftHandBone == null)
+            LeftHandBone = this.transform;
+        if (RightHandBone == null)
+            RightHandBone = this.transform;
+        if (HeadBone == null)
+            HeadBone = this.transform;
+
     }
     protected virtual void Start()
     {
@@ -140,7 +156,7 @@ public class CharacterBehaviour : MonoBehaviour
             _fadeInTimer = _fadeOutTimerMax;
         else
             _fadeInTimer = 0;
-        _droppedHealingOrbsInTheFight = 0;
+        _droppedUsableObjectssInTheFight = 0;
     }
     protected virtual void Update()
     {
@@ -278,7 +294,7 @@ public class CharacterBehaviour : MonoBehaviour
         {
             DefaultRadius = 1;
         }
-        _orbDroppingCollisionRadius = DefaultRadius;
+        _objectDroppingCollisionRadius = DefaultRadius;
         _outfitManager = GetComponent<OutfitManager>();
         if(_outfitManager== null)
         {
@@ -334,7 +350,7 @@ public class CharacterBehaviour : MonoBehaviour
             }
             else
             {
-                CheckDropHealingOrb();
+                CheckDropUsableObjects(damage.Source);
             }
             if (IsDead)
             {
@@ -397,7 +413,7 @@ public class CharacterBehaviour : MonoBehaviour
             }
             rig.isKinematic = true;
         }
-        CheckDropHealingOrb();
+        CheckDropUsableObjects(killer);
         if(TryGetComponent<AIHandlerBehaviour>(out AIHandlerBehaviour aiHandler) == true)
         {
             aiHandler.enabled = false;
@@ -418,8 +434,6 @@ public class CharacterBehaviour : MonoBehaviour
     public virtual void KillOffCombat()
     {
         Kill(this);
-        _lastOffCombatHealAmount = (int)(Stats.MaxHP * 0.06f);
-        _healTimer = 1;
         OnDeathEvent?.Invoke(this, EventArgs.Empty);
     }
     public virtual void Resurrect()
@@ -441,7 +455,13 @@ public class CharacterBehaviour : MonoBehaviour
         }
         LeaveCombat();
         StartCombatProtectionTimer = 5f;
+        ResetOffCombatHealing();
         OnResurrectEvent?.Invoke(this, EventArgs.Empty);
+    }
+    protected void ResetOffCombatHealing()
+    {
+        _healTimer = 1;
+        _lastOffCombatHealAmount = (int)(Stats.MaxHP * 0.06f);
     }
     public virtual void Heal(int healAmount, bool effect)
     {
@@ -529,11 +549,10 @@ public class CharacterBehaviour : MonoBehaviour
     {
         if(IsInCombat)
         {
-            _lastOffCombatHealAmount = (int)(Stats.MaxHP * 0.06f);
-            _healTimer = 1;
+            ResetOffCombatHealing();
             IsInCombat = false;
             ActiveEnemies.Clear();
-            _droppedHealingOrbsInTheFight = 0;
+            _droppedUsableObjectssInTheFight = 0;
             OnCombatEndEvent?.Invoke(this, null);
         }
     }
@@ -559,6 +578,81 @@ public class CharacterBehaviour : MonoBehaviour
     public virtual void SetInvulnerable(bool invulnerable)
     {
         _invulnerable = invulnerable;
+    }
+    private void CheckDropUsableObjects(CharacterBehaviour source)
+    {
+        if (CharacterSO.Category.DropsHealingOrbs)
+        {
+            if (CharacterSO.Category.HealthBarsAmount <= 1 && IsDead && _droppedUsableObjectssInTheFight == 0)
+            {
+                DropUsableObjects(source);
+            }
+            //in case it's multiple health bar enemy, it should drop one after each bar destruction (only first time in a battle. Regenerated bar won't drop the orb again
+            else if (CharacterSO.Category.HealthBarsAmount > 1)
+            {
+                float currentHpPercent = (float)this.Stats.CurrentHP / (float)this.Stats.MaxHP;
+                while (CharacterSO.Category.HealthBarsAmount - _droppedUsableObjectssInTheFight > currentHpPercent * CharacterSO.Category.HealthBarsAmount + 1)
+                {
+                    DropUsableObjects(source);
+                }
+                if (IsDead)
+                {
+                    DropUsableObjects(source);
+                }
+            }
+        }
+    }
+    private void DropUsableObjects(CharacterBehaviour source)
+    {
+        _droppedUsableObjectssInTheFight++;
+        //by dewfault it needs to be anything greater than zero (preferably small amount)
+        float dropRadius = 0.2f;
+        if (_objectDroppingCollisionRadius > 0)
+        {
+            dropRadius = _objectDroppingCollisionRadius;
+        }
+        //orb will be spawned and gently pushed in a random direction from the enemy
+        Vector3 dir = new Vector3(UnityEngine.Random.Range(-1f, 1f), 0, UnityEngine.Random.Range(-1f, 1f));
+        if (dir.x == 0 && dir.y == 0)
+        {
+            dir += new Vector3(0.1f, 0, 0.1f);
+        }
+        dir = dir.normalized;
+        var spawnPoint = this.transform.position + (dropRadius * dir) + new Vector3(0, _objectDroppingCollisionRadius / 2 + 1, 0);
+        Instantiate(Globals.Instance.HealingOrbBase, spawnPoint, this.transform.rotation).GetComponent<Rigidbody>().AddForce(dir * 5, ForceMode.Impulse);
+        OnHealingOrbDropEvent?.Invoke(this, EventArgs.Empty);
+        if (source is HeroBehaviour && UnityEngine.Random.Range(1f, 0f) < EMBLEM_DROP_CHANCE)
+        {
+            var emblem = DetermineEmblemToDrop(source as HeroBehaviour);
+            if (emblem != null)
+            {
+                Vector3 dir2 = new Vector3(UnityEngine.Random.Range(-1f, 1f), 0, UnityEngine.Random.Range(-1f, 1f));
+                if (dir2.x == 0 && dir2.y == 0)
+                {
+                    dir2 += new Vector3(0.1f, 0, 0.1f);
+                }
+                dir2 = dir2.normalized;
+                var spawnPoint2 = this.transform.position + (dropRadius * dir2) + new Vector3(0, _objectDroppingCollisionRadius / 2 + 1, 0);
+                Instantiate(emblem, spawnPoint2, this.transform.rotation).GetComponent<Rigidbody>().AddForce(dir2 * 3, ForceMode.Impulse);
+            }
+        }
+    }
+    protected Transform DetermineEmblemToDrop(HeroBehaviour hero)
+    {
+        var currentPerk = hero.GetAllPerks().FirstOrDefault(p => p.Enabled == true && SkyforgeLoader.PerkRegistry.PerkSets.FirstOrDefault(ps => ps.ID == "Base_Regular_Emblems").Perks.Contains(p.Perk));
+        if (currentPerk != null)
+        {
+            switch (currentPerk.Perk.ID)
+            {
+                case "Base_Regular_EmblemsOfDestruction":
+                    return Globals.Instance.EmblemOfDestructionBase;
+                case "Base_Regular_EmblemsOfMercy":
+                    return Globals.Instance.EmblemOfMercyBase;
+                case "Base_Regular_EmblemsOfPain":
+                    return Globals.Instance.EmblemOfPainBase;
+            }
+        }
+        return null;
     }
     #endregion
 
@@ -702,49 +796,6 @@ public class CharacterBehaviour : MonoBehaviour
         float regenMod = 1;
         regenMod = _effectManager.GetMaxDamageModifiers(regenMod);
         return regenMod;
-    }
-    private void CheckDropHealingOrb()
-    {
-        if(CharacterSO.Category.DropsHealingOrbs)
-        {
-            if(CharacterSO.Category.HealthBarsAmount <= 1 && IsDead && _droppedHealingOrbsInTheFight == 0)
-            {
-                DropHealingOrb();
-            }
-            //in case it's multiple health bar enemy, it should drop one after each bar destruction (only first time in a battle. Regenerated bar won't drop the orb again
-            else if(CharacterSO.Category.HealthBarsAmount > 1)
-            {
-                float currentHpPercent = (float)this.Stats.CurrentHP / (float)this.Stats.MaxHP;
-                while (CharacterSO.Category.HealthBarsAmount - _droppedHealingOrbsInTheFight > currentHpPercent * CharacterSO.Category.HealthBarsAmount+1)
-                {
-                    DropHealingOrb();
-                }
-                if(IsDead)
-                {
-                    DropHealingOrb();
-                }
-            }
-        }
-    }
-    private void DropHealingOrb()
-    {
-        _droppedHealingOrbsInTheFight++;
-        //by dewfault it needs to be anything greater than zero (preferably small amount)
-        float dropRadius = 0.2f;
-        if (_orbDroppingCollisionRadius>0)
-        {
-            dropRadius = _orbDroppingCollisionRadius;
-        }
-        //orb will be spawned and gently pushed in a random direction from the enemy
-        Vector3 dir = new Vector3(UnityEngine.Random.Range(-1f,1f), 0, UnityEngine.Random.Range(-1f, 1f));
-        if(dir.x == 0 && dir.y == 0)
-        {
-            dir += new Vector3(0.1f, 0, 0.1f);
-        }
-        dir = dir.normalized;
-        var spawnPoint = this.transform.position + (dropRadius * dir) + new Vector3(0, _orbDroppingCollisionRadius/2+1, 0);
-        Instantiate(Globals.Instance.HealingOrbBase, spawnPoint, this.transform.rotation).GetComponent<Rigidbody>().AddForce(dir * 8, ForceMode.Impulse);
-        OnHealingOrbDropEvent?.Invoke(this, EventArgs.Empty);
     }
     public virtual bool CanAct()
     {

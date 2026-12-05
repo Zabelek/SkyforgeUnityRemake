@@ -1,13 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class HeroClassBehaviour : MonoBehaviour
 {
     public enum ComboState
     {
-        N, L, LL, LLL, LLLL, R, LR, LLR, LLLR
+        N, L, LL, LLL, LLLL, R, LR, LLR, LLLR, B
     }
     #region Variables
     [Header("Class Related Variables")]
@@ -33,6 +34,8 @@ public class HeroClassBehaviour : MonoBehaviour
     //if charging ability may have multiple outcoms, it's save into this property
     public float ChargingReturn { get; set; }
     protected float _manaRegenTimer = 0.5f;
+    //for external abilities like those related to symbols
+    public List<AbilityBehaviour> ExternalAbilities;
     #endregion
 
     #region Mono
@@ -44,6 +47,7 @@ public class HeroClassBehaviour : MonoBehaviour
             _finisherAbility.Init();
         if (_dash != null)
             _dash.Init();
+        ExternalAbilities = new();
     }
     public virtual void FixedUpdate()
     {
@@ -162,6 +166,22 @@ public class HeroClassBehaviour : MonoBehaviour
         }
         return false;
     }
+    public virtual bool TryPerformExternalAbility(string abilityID)
+    {
+        var abilityToPerform = ExternalAbilities.FirstOrDefault(a => a.AbilitySO.ID == abilityID);
+        if (abilityToPerform != null && abilityToPerform.CheckPerformAvailability(_hero))
+        {
+            abilityToPerform.LaunchAbility(_hero);
+            return true;
+        }
+        return false;
+    }
+    public bool TryPerformExternalAbility(int index)
+    {
+        if (ExternalAbilities.Count > index)
+            return TryPerformExternalAbility(ExternalAbilities[index].AbilitySO.ID);
+        return false;
+    }
     public virtual ComboState GetNextState(bool isR)
     {
         var ret = CurrentlyPerformedComboState;
@@ -189,7 +209,6 @@ public class HeroClassBehaviour : MonoBehaviour
                 return ComboState.LLLL;
             else return ComboState.N;
         }
-
     }
     private void ManageAbilityCooldowns()
     {
@@ -204,6 +223,10 @@ public class HeroClassBehaviour : MonoBehaviour
         if(_dash != null)
         {
             _dash.UpdateCooldown();
+        }
+        foreach(var ability in ExternalAbilities)
+        {
+            ability.UpdateCooldown();
         }
     }
     public virtual void ManageMana()
@@ -228,13 +251,23 @@ public class HeroClassBehaviour : MonoBehaviour
             }
         }
     }
-    public virtual void ManageAddedPerk(PerkSO perk)
+    public virtual async Task ManageAddedPerk(PerkSO perk)
     {
-        //for inheriting classes
+        if(perk.ID == "Base_Regular_EmblemsOfPain" && !ExternalAbilities.Any(a => a.AbilitySO.ID == "Emblem_Of_Pain_Use"))
+        {
+            var emblemAbility = await SkyforgeLoader.LoadAbility("Emblem_Of_Pain_Use", this.transform);
+            ExternalAbilities.Add(emblemAbility);
+            emblemAbility.Init();
+        }
     }
     public virtual void ManageRemovedPerk(PerkSO perk)
     {
-        //for inheriting classes
+        if (perk.ID == "Base_Regular_EmblemsOfPain" && ExternalAbilities.Any(a => a.AbilitySO.ID == "Emblem_Of_Pain_Use"))
+        {
+            var ability = ExternalAbilities.FirstOrDefault(a => a.AbilitySO.ID == "Emblem_Of_Pain_Use");
+            Destroy(ability.gameObject);
+            ExternalAbilities.Remove(ability);
+        }
     }
     public virtual void SetHero(HeroBehaviour player)
     {
@@ -277,15 +310,21 @@ public class HeroClassBehaviour : MonoBehaviour
         {
             CurrentStance.GetOpportunityAbilities(out leftAbility, out RightAbility, out leftKey, out rightKey);
         }
-        if (CurrentStance.TryFindEscapeAbility(out var escapeAbility) == true && escapeAbility.CheckPerformAvailabilityEscape(_hero))
+        if(ExternalAbilities.Count > 0 && ExternalAbilities[0].CheckPerformAvailability(_hero))
         {
-            RightAbility = escapeAbility;
+            RightAbility = ExternalAbilities[0];
             rightKey = "E";
             return;
         }
-        if (_finisherAbility != null && _finisherAbility.CheckPerformAvailability(_hero))
+        else if (_finisherAbility != null && _finisherAbility.CheckPerformAvailability(_hero))
         {
             RightAbility = _finisherAbility;
+            rightKey = "E";
+            return;
+        }
+        else if (CurrentStance.TryFindEscapeAbility(out var escapeAbility) == true && escapeAbility.CheckPerformAvailabilityEscape(_hero))
+        {
+            RightAbility = escapeAbility;
             rightKey = "E";
             return;
         }

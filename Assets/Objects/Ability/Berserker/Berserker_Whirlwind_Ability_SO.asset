@@ -21,8 +21,9 @@ MonoBehaviour:
   EscapeIcon: {fileID: 0}
   StateType: 0
   Name: Whirlwind
-  Description: Enemies are pulled towards the Berserker, taking $X damage. Only monsters
-    already engaged in the battle will be pulled. You can use the ability while moving.
+  Description: Enemies are pulled towards the Berserker, taking $Z - $W damage. Only
+    monsters already engaged in the battle will be pulled. You can use the ability
+    while moving.
   HeroClass: {fileID: 11400000, guid: 0cfdc7a2e0d2b0b4cbb4ce0d3824cbcf, type: 2}
   DamageMultiplier: 2.5
   ManaCost: 120
@@ -30,3 +31,5 @@ MonoBehaviour:
   Cooldown: 2
   UpgradedCooldown: 50
   EscapeCooldown: 0
+  DescriptionDamageMultiplier: 4
+  Address: 

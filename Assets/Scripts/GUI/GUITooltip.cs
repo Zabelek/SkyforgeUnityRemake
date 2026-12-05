@@ -81,7 +81,16 @@ public class GUITooltip : MonoBehaviour
     }
     public void SetDescription(AbilitySO ability, HeroStats stats)
     {
-        _descriptionText.text = FormatAbilityTextRegularDamaage(ability.Description, ability.DamageMultiplier, ability.DescriptionDamageMultiplier, stats);
+        _descriptionText.text = FormatTextRegularDamaage(ability.Description, ability.DamageMultiplier, ability.DescriptionDamageMultiplier, stats);
+        GetComponent<VerticalLayoutGroup>().reverseArrangement = true;
+        StartCoroutine(RebuildLayout());
+    }
+    public void SetDescription(PerkSO perk, HeroStats stats, string overrideText = "")
+    {
+        if(overrideText == "")
+            _descriptionText.text = FormatTextRegularDamaage(perk.Description, perk.DescriptionDamageMultiplier, 1, stats);
+        else
+            _descriptionText.text = FormatTextRegularDamaage(overrideText, perk.DescriptionDamageMultiplier, 1, stats);
         GetComponent<VerticalLayoutGroup>().reverseArrangement = true;
         StartCoroutine(RebuildLayout());
     }
@@ -247,7 +256,7 @@ public class GUITooltip : MonoBehaviour
         else
             _addInfoTopText.gameObject.SetActive(false);
     }
-    private string FormatAbilityTextRegularDamaage(string text, float damageMultiplier, float descriptionDamageMultiplier, HeroStats stats)
+    private string FormatTextRegularDamaage(string text, float damageMultiplier, float descriptionDamageMultiplier, HeroStats stats)
     {
         var damageMin = "<color=yellow>" + (int)(damageMultiplier * stats.BaseDamage) + "</color>";
         var damageMax = "<color=yellow>" + (int)(damageMultiplier * (stats.BaseDamage + stats.MaxDamage)) + "</color>";

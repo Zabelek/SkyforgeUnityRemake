@@ -35,7 +35,7 @@ public class GUIGameMenuAbilitiesPanelComboWidget : MonoBehaviour
     #endregion
 
     #region Methods
-    public void SetAbility(AbilitySO abilitySO)
+    public void SetAbility(AbilitySO abilitySO, bool secondBothVeersion = false)
     {
         AbilitySO = abilitySO;
         _abilityImage.sprite = abilitySO.Icon;
@@ -81,6 +81,12 @@ public class GUIGameMenuAbilitiesPanelComboWidget : MonoBehaviour
                 _mouse2.gameObject.SetActive(true);
                 _mouse3.gameObject.SetActive(true);
                 _mouse5.gameObject.SetActive(true);
+                break;
+            case (HeroClassBehaviour.ComboState.B):
+                if(secondBothVeersion)
+                    _mouse5.gameObject.SetActive(true);
+                else
+                    _mouse1.gameObject.SetActive(true);
                 break;
         }
     }

@@ -9744,7 +9744,8 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 1360040895149249413, guid: b8c27347fc01cdf41a49d30483cca14b, type: 3}
     - {fileID: 5801870109911135212, guid: b8c27347fc01cdf41a49d30483cca14b, type: 3}
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6473123782435776801, guid: b8c27347fc01cdf41a49d30483cca14b, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3582747863490604528, guid: b8c27347fc01cdf41a49d30483cca14b, type: 3}
       insertIndex: 0
@@ -9762,17 +9763,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3582747863490604528, guid: b8c27347fc01cdf41a49d30483cca14b, type: 3}
   m_PrefabInstance: {fileID: 2327121077538031042}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4177317851131068843 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1851903304270496873, guid: b8c27347fc01cdf41a49d30483cca14b, type: 3}
-  m_PrefabInstance: {fileID: 2327121077538031042}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6891327284585284147}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3648422a1e3ce7438e88ff00d34c159, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1 &6891327284585284147 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9217023375570061297, guid: b8c27347fc01cdf41a49d30483cca14b, type: 3}
@@ -9791,8 +9781,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   CharacterSO: {fileID: 11400000, guid: 94ed859ad636d4a4aa19904a7a35704b, type: 2}
-  _visualHitReceiver: {fileID: 4177317851131068843}
-  _outfitManager: {fileID: 0}
   RegisteredBones: []
   SpeakingBehaviour: {fileID: 0}
   DefaultAnimatorController: {fileID: 0}
@@ -9803,6 +9791,9 @@ MonoBehaviour:
   FadedIntoScene: 1
   KillBelowScene: 1
   StartCombatProtectionTimer: 0
+  LeftHandBone: {fileID: 0}
+  RightHandBone: {fileID: 0}
+  HeadBone: {fileID: 0}
   _aliveMesh: {fileID: 8343645682464524919}
   _deadMesh: {fileID: 0}
   _deathParticles: {fileID: 0}

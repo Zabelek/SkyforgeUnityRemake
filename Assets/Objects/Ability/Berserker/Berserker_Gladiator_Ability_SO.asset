@@ -21,13 +21,15 @@ MonoBehaviour:
   EscapeIcon: {fileID: 0}
   StateType: 0
   Name: Gladiator
-  Description: 'The Berserker unlocks an attack that deals $X damage to the opponent
-    with each use. If the opponent is too far away, the Berserker leaps before attacking.
-    Duration: 9 seconds '
+  Description: 'The Berserker unlocks an attack that deals $Z - $W damage to the
+    opponent with each use. If the opponent is too far away, the Berserker leaps
+    before attacking. Duration: 9 seconds '
   HeroClass: {fileID: 11400000, guid: 0cfdc7a2e0d2b0b4cbb4ce0d3824cbcf, type: 2}
-  DamageMultiplier: 1
+  DamageMultiplier: 3
   ManaCost: 0
   AbilityWeight: 0
   Cooldown: 120
   UpgradedCooldown: 0
   EscapeCooldown: 0
+  DescriptionDamageMultiplier: 3
+  Address: 

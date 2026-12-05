@@ -38,6 +38,7 @@ public class ScenarioManager : MonoBehaviour
     [SerializeField] protected GUISceneBlackFade _blackFade;
     [Tooltip("This will delay the start of the initial scenario scene. The screen will remain black at the beginning of the scenario.")]
     public float SceneStartDelay;
+    public QuestBehaviour Quest { get; private set; }
     #endregion
 
     #region Mono
@@ -64,6 +65,7 @@ public class ScenarioManager : MonoBehaviour
         {
             StartCoroutine(DelayedInitSequence(SceneStartDelay));
         }
+        Quest = GetComponentInChildren<QuestBehaviour>();
     }
     protected virtual void Update()
     {

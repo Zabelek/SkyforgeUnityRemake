@@ -74,7 +74,7 @@ public class GUIGameMenuAbilitiesPanelControls : TooltipDisplayerBehaviour
         {
             SetUpNewTooltip();
             _currentTooltip.SetTitle(CurrentlyDisplayedPerk.Name);
-            _currentTooltip.SetDescription(CurrentlyDisplayedPerk.Description);
+            _currentTooltip.SetDescription(CurrentlyDisplayedPerk, _equipmentControls.GetHeroStats());
             _currentTooltip.SetTitleImage(CurrentlyDisplayedPerk.SymbolIcon);
         }
         else if (CurrentlyDisplayedAbility != null)

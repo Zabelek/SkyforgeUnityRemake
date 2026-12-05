@@ -16,7 +16,7 @@ MonoBehaviour:
   Stat: 0
   Value: 0
   IsPercent: 0
-  Functional: 0
+  Functional: 1
   Name: Emblems of Mercy
   Description: When you attack and kill enemies, you can get an Emblem of Mercy from
     them.\n\nWhen the Emblem is picked up, you restore 5% health to the most wounded
@@ -26,3 +26,4 @@ MonoBehaviour:
   AtlasIcon: 2
   CustomAtlasIcon: {fileID: 0}
   SymbolIcon: {fileID: 21300000, guid: 00e1a93ea13b8b545812a4e1db2be7d0, type: 3}
+  VisibleAsTalent: 0

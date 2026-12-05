@@ -57,6 +57,8 @@ public class EffectManager
                 if (stacks)
                 {
                     existingEffect.OnStackAdded(_character);
+                    if (effect.EffectSO.NewStackResetsDuration)
+                        existingEffect.TimeLeft = effect.TimeLeft;
                 }
                 else
                 {
@@ -77,7 +79,13 @@ public class EffectManager
         {
             if (effect != null)
             {
-                var effectToRemove = _effects.FirstOrDefault(e => e.GetType() == effect.GetType());
+                //In case there are two different effects using the same EffectSO (not likely, but better safe than sorry)
+                var allTheSame = _effects.Where(e => e.EffectSO.ID == effect.EffectSO.ID).ToList();
+                GameplayEffectBehaviour effectToRemove = null;
+                if (allTheSame.Count > 1)
+                    effectToRemove = _effects.FirstOrDefault(e => e.GetType() == effect.GetType());
+                else if(allTheSame.Count > 0)
+                    effectToRemove = allTheSame[0];
                 if (effectToRemove != null)
                 {
                     effectToRemove.TimeLeft = 0;

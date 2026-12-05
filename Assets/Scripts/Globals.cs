@@ -22,6 +22,10 @@ public class Globals : MonoBehaviour
     [HideInInspector] public bool IsMenuOpen, IsCutscenePlaying;
     public List<LootBoxBehaviour> RegisteredLootboxes;
     public LootChestBehaviour CurrentOpenChest { get; set; }
+    [Header("Emblems")]
+    public Transform EmblemOfDestructionBase;
+    public Transform EmblemOfMercyBase;
+    public Transform EmblemOfPainBase;
     #endregion
 
     #region Mono

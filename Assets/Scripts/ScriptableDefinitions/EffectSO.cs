@@ -18,4 +18,6 @@ public class EffectSO : ScriptableObject
     public bool IsHidden;
     [Tooltip("Some effects accumulate stacks. If false, stack number will be hidden and staks will always be zeroed")]
     public bool IsStackable = false;
+    [Tooltip("Determines if adding a stack to an existing effect will reset its duration. If yes, the duration of next added instance of GameplayEffectBehaviour will be set to the current effect")]
+    public bool NewStackResetsDuration = false;
 }

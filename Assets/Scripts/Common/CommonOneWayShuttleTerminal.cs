@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 
 public class CommonOneWayShuttleTerminal : MonoBehaviour, IPlayerInteractable
 {
     #region variables
+    public event EventHandler OnInteractionEvent;
     public MapSO DestinationScene;
     public string InteractionDisplayName;
     #endregion
@@ -18,6 +20,7 @@ public class CommonOneWayShuttleTerminal : MonoBehaviour, IPlayerInteractable
     }
     public void Interact(PlayerBehaviour player)
     {
+        OnInteractionEvent?.Invoke(this, EventArgs.Empty);
         SkyforgeLoader.SceneTransferMidScenario = true;
         _ = SkyforgeLoader.LoadScene(SkyforgeLoader.CurrentGameplayScene, DestinationScene);
     }

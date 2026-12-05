@@ -16,7 +16,7 @@ MonoBehaviour:
   Stat: 0
   Value: 0
   IsPercent: 0
-  Functional: 0
+  Functional: 1
   Name: Emblems of Destruction
   Description: When you attack and kill enemies, you can get an Emblem of Destruction
     from them.\n\nWhen the Emblem is picked up, it explodes and inflicts $X-$Y damage
@@ -27,3 +27,5 @@ MonoBehaviour:
   AtlasIcon: 2
   CustomAtlasIcon: {fileID: 0}
   SymbolIcon: {fileID: 21300000, guid: 60a88a0e18d3be94e864ee3e5c350a80, type: 3}
+  VisibleAsTalent: 0
+  DescriptionDamageMultiplier: 3

@@ -19,7 +19,7 @@ MonoBehaviour:
   Icon: {fileID: 21300000, guid: b3388275dcf71964c852753794aa517f, type: 3}
   UpgradedIcon: {fileID: 0}
   EscapeIcon: {fileID: 0}
-  StateType: 0
+  StateType: 9
   Name: Gladiator Strike
   Description: Deals $Z - $W damage to the target. If the target is too far away,
     Berserker leaps towards it.
@@ -31,3 +31,4 @@ MonoBehaviour:
   UpgradedCooldown: 0
   EscapeCooldown: 0
   DescriptionDamageMultiplier: 3
+  Address: 

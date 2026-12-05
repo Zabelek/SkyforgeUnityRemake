@@ -15,6 +15,7 @@ public static class SkyforgeLoader
     public static PerkRegistry PerkRegistry;
     public static ClassRegistry ClassRegistry;
     public static ItemRegistry ItemRegistry;
+    public static AbilityRegistry AbilityRegistry;
     //Used so that both loaded scene and the loading screen can notify each other they're ready to switch
     public static bool LoadingScreenReady, LoadedSceneReady;
     public static SettingsSet SettingsSet;
@@ -47,6 +48,7 @@ public static class SkyforgeLoader
         _targetSceneName = sceneName;
         await LoadPerkRegistry();
         await LoadClassRegistry();
+        await LoadAbilityRegistry();
     }
     public static async Task LoadScene(string currentScene, MapSO map)
     {
@@ -125,6 +127,18 @@ public static class SkyforgeLoader
             }
         }
     }
+    private static async Task LoadAbilityRegistry()
+    {
+        //First check if the ability registry was initialized
+        if (AbilityRegistry == null)
+        {
+            var handle = await Addressables.LoadAssetAsync<GameObject>("AbilityRegistry").Task;
+            if (handle != null && handle.TryGetComponent<AbilityRegistry>(out AbilityRegistry registry) == true)
+            {
+                AbilityRegistry = registry;
+            }
+        }
+    }
     public static async Task<OutfitBehaviour> LoadOutfit(int outfitID, OutfitSO.OutfitSlot slot, Transform parent)
     {
         await LoadOutfitRegistry();
@@ -145,6 +159,22 @@ public static class SkyforgeLoader
         if (ItemRegistry == null)
             await LoadItemRegistry();
         return SkyforgeLoader.ItemRegistry.RegisteredItems.FirstOrDefault(i => i.ID == itemID);
+    }
+    public static async Task<AbilityBehaviour> LoadAbility(string abilityID, Transform parent)
+    {
+        if (AbilityRegistry == null)
+            await LoadAbilityRegistry();
+        string address = AbilityRegistry.Abilities.FirstOrDefault(a => a.ID == abilityID).Address;
+        if (address != null && address.Length > 0)
+        {
+            var handle = await Addressables.InstantiateAsync(address, parent).Task;
+            if (handle != null && handle.TryGetComponent<AbilityBehaviour>(out AbilityBehaviour ability) == true)
+            {
+                return ability;
+            }
+        }
+        Debug.Log("No ability found for address" + address + "!");
+        return null;
     }
     public static async Task UnloadGameMenu()
     {

@@ -16,7 +16,7 @@ MonoBehaviour:
   Stat: 0
   Value: 0
   IsPercent: 0
-  Functional: 0
+  Functional: 1
   Name: Emblems of Pain
   Description: When you attack and kill enemies, you can get an Emblem of Pain from
     them.\n\nWhen the Emblem is picked up, you get the chance to deal $X-$Y damage
@@ -27,3 +27,5 @@ MonoBehaviour:
   AtlasIcon: 2
   CustomAtlasIcon: {fileID: 0}
   SymbolIcon: {fileID: 21300000, guid: 2db91807782d4de4c93c6f0b08e0a4e7, type: 3}
+  VisibleAsTalent: 0
+  DescriptionDamageMultiplier: 5

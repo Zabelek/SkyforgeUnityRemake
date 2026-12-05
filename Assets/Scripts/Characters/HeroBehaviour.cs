@@ -150,8 +150,8 @@ public class HeroBehaviour : CharacterBehaviour
             {
                 if(perk.Perk.Functional)
                 {
-                    if (perk.Perk.HeroClass?.ID == _heroClass.HeroClassSO.ID)
-                        _heroClass.ManageAddedPerk(perk.Perk);
+                    if (perk.Perk.HeroClass?.ID == _heroClass.HeroClassSO.ID || perk.Perk.ID == "Base_Regular_EmblemsOfPain")
+                        _ = _heroClass.ManageAddedPerk(perk.Perk);
                 }
                 else
                 {
@@ -167,8 +167,8 @@ public class HeroBehaviour : CharacterBehaviour
         {
             if (perk.Perk.Functional)
             {
-                if(perk.Perk.HeroClass?.ID == _heroClass.HeroClassSO.ID)
-                    _heroClass.ManageAddedPerk(perk.Perk);
+                if (perk.Perk.HeroClass?.ID == _heroClass.HeroClassSO.ID || perk.Perk.ID == "Base_Regular_EmblemsOfPain")
+                    _ = _heroClass.ManageAddedPerk(perk.Perk);
             }
             else
             {
@@ -179,7 +179,8 @@ public class HeroBehaviour : CharacterBehaviour
         {
             if (perk.Perk.Functional)
             {
-                _heroClass.ManageRemovedPerk(perk.Perk);
+                if (perk.Perk.HeroClass?.ID == _heroClass.HeroClassSO.ID || perk.Perk.ID == "Base_Regular_EmblemsOfPain")
+                    _heroClass.ManageRemovedPerk(perk.Perk);
             }
             else
             {
@@ -426,8 +427,11 @@ public class HeroBehaviour : CharacterBehaviour
     public List<LockablePerk> GetAllPerks()
     {
         var ret = new List<LockablePerk>();
-        foreach (var perk in _perks)
-            ret.Add(perk);
+        if(_perks!=null)
+        {
+            foreach (var perk in _perks)
+                ret.Add(perk);
+        }
         return ret;
     }
     public override float GetMovementSpeedModifiers()
